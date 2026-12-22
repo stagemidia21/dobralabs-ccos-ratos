@@ -1,10 +1,15 @@
+import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const API_KEY = 'pfm_live_MphZsYgdwKGBKhBCfP3m6r';
+const API_KEY = process.env.POSTFORME_API_KEY;
+if (!API_KEY) {
+  console.error('Falta POSTFORME_API_KEY no .env');
+  process.exit(1);
+}
 const BASE_URL = 'https://api.postforme.dev';
 
 const CONTAS = {
